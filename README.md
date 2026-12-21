@@ -14,6 +14,8 @@
 - `index.html` — 단일 페이지
 - `assets/styles.css`, `assets/calc.js`, `assets/app.js`, `assets/config.js`
 - `_headers` — 참고용 보안 헤더 정의(GitHub Pages에서는 적용되지 않음)
+- `robots.txt`, `sitemap.xml` — 검색엔진 크롤링·사이트맵 안내
+- 방문 통계는 기본 꺼짐(`assets/config.js`의 `measurement`에 provider·siteCode를 넣으면 켜짐)
 
 ## 면책
 

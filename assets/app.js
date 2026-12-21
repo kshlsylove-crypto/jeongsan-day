@@ -1,4 +1,4 @@
-/* 정산하는 날 — 화면 동작 v1.2.1 (2026-12-20, v1.2 + settlement_rev1 병합) */
+/* 정산하는 날 — 화면 동작 v1.2.2 (2026-12-21: 업셀 UTM 파라미터·선택형 방문통계 훅 추가) */
 (function () {
   'use strict';
 
@@ -560,6 +560,61 @@
     return true;
   }
 
+  // ---------- 전환 측정: 업셀 링크 UTM + 선택형 방문통계 ----------
+  // 업셀 카드 URL에 utm_source=jeongsan-day&utm_medium=upsell&utm_campaign=upsell_<카드>&utm_content=<카드>를 붙입니다.
+  // 이미 utm_ 파라미터가 들어 있는 URL은 그대로 둡니다. (URL/URLSearchParams 미사용 — 구형 브라우저·테스트 환경 호환)
+  function withUtm(baseUrl, key) {
+    var s = String(baseUrl == null ? '' : baseUrl);
+    if (!s || s.indexOf('utm_') !== -1) return s;
+    var utm = (CFG && CFG.utm) || {};
+    var params = {
+      utm_source: utm.source || 'jeongsan-day',
+      utm_medium: utm.medium || 'upsell',
+      utm_campaign: (utm.campaignPrefix || 'upsell_') + key,
+      utm_content: key
+    };
+    var hash = '';
+    var hi = s.indexOf('#');
+    if (hi !== -1) { hash = s.slice(hi); s = s.slice(0, hi); }
+    var parts = [];
+    for (var k in params) {
+      if (Object.prototype.hasOwnProperty.call(params, k) && params[k]) {
+        parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+      }
+    }
+    return s + (s.indexOf('?') === -1 ? '?' : '&') + parts.join('&') + hash;
+  }
+
+  // 방문통계 이벤트(GoatCounter를 켰을 때만 동작 — 꺼져 있으면 아무 것도 하지 않음)
+  function trackEvent(name) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({ path: name, title: name, event: true });
+      }
+    } catch (e) { /* 통계 실패가 화면 동작을 막지 않도록 무시 */ }
+  }
+
+  // config.js의 measurement.provider·siteCode가 둘 다 있을 때만 스크립트를 붙입니다. 기본(빈 값)은 아무 것도 로드·전송하지 않습니다.
+  function initMeasurement() {
+    var m = (CFG && CFG.measurement) || {};
+    var provider = String(m.provider || '');
+    var code = String(m.siteCode || '');
+    if (!provider || !code) return;
+    if (!document.head || typeof document.head.appendChild !== 'function') return;
+    var s = document.createElement('script');
+    if (provider === 'goatcounter') {
+      s.async = true;
+      s.src = 'https://gc.zgo.at/count.js';
+      s.setAttribute('data-goatcounter', 'https://' + encodeURIComponent(code) + '.goatcounter.com/count');
+      document.head.appendChild(s);
+    } else if (provider === 'cloudflare') {
+      s.defer = true;
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', '{"token":"' + code.replace(/"/g, '') + '"}');
+      document.head.appendChild(s);
+    }
+  }
+
   // ---------- 업셀 카드 ----------
   function renderUpsell() {
     var up = (CFG && CFG.upsell) || {};
@@ -574,10 +629,14 @@
       if (title) title.textContent = c.title || '';
       if (desc) desc.textContent = c.desc || '';
       if (c.url) {
-        el.href = c.url;
+        el.href = withUtm(c.url, key);
         el.target = '_blank';
         el.setAttribute('rel', 'noopener noreferrer');
         el.removeAttribute('aria-disabled');
+        if (el.getAttribute('data-utm-bound') !== '1') {
+          el.setAttribute('data-utm-bound', '1');
+          el.addEventListener('click', function () { trackEvent('upsell_click_' + key); });
+        }
       } else {
         el.href = '#';
         el.setAttribute('aria-disabled', 'true');
@@ -809,6 +868,7 @@
     }
 
     renderUpsell();
+    initMeasurement();
     bindEvents();
     updateCalc();
     renderLedger();
