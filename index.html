@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프리랜서 원천징수 계산기 (현행 3.3% · 2027 개정안 시뮬레이션) · 청구서·정산일지 | 정산하는 날</title>
+  <meta name="description" content="2026-12-20 현재 공포된 현행 소득세법(제129조 제1항 제3호) 기준 프리랜서 인적용역 원천징수 3.3%를 지급일 기준으로 계산합니다. 2027년 1월 1일 이후 지급분부터 2.2%로 낮추는 소득세법 개정안(의안번호 2223414)은 2026-12-20 현재 공포 전이어서 자동 적용하지 않고, 체크박스로 켜는 개정안(미공포) 예상 시뮬레이션으로만 제공합니다. 소득세·지방소득세 10원 절사, 3.3% 유지 직종, 기타소득 8.8%(필요경비 60% 적용 시 지급액 125,000원 이하 0원 · 소득세법 제84조), 실수령 역산, 정산일지, 청구서 인쇄까지 무료·회원가입 없이 브라우저에서 처리합니다.">
+  <meta name="keywords" content="프리랜서 원천징수 계산기, 3.3% 계산기, 2027 원천징수 개정안, 2.2% 시뮬레이션, 원천징수 실수령액, 프리랜서 청구서, 정산일지">
+  <meta property="og:title" content="프리랜서 원천징수 계산기 (현행 3.3% · 2027 개정안 시뮬레이션) | 정산하는 날">
+  <meta property="og:description" content="현행 확정 세율 3.3%로 원천징수·실수령액을 계산하고, 공포 전인 2027년 2.2% 개정안은 체크박스로 켜는 예상 시뮬레이션으로 비교합니다.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1e3d'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-weight='700'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <div class="brand-text">
+        <strong id="brand-name">정산하는 날</strong>
+        <span>프리랜서·1인사업자 정산 도구</span>
+      </div>
+    </div>
+    <span class="badge badge-free">무료 · 회원가입 없음 · 브라우저에서만 계산</span>
+  </div>
+</header>
+
+<nav class="tabs no-print" role="tablist" aria-label="도구 메뉴">
+  <button type="button" class="tab-btn is-active" role="tab" id="tabbtn-calc" aria-controls="tab-calc" aria-selected="true" data-tab="calc">① 계산기</button>
+  <button type="button" class="tab-btn" role="tab" id="tabbtn-ledger" aria-controls="tab-ledger" aria-selected="false" data-tab="ledger">② 정산일지</button>
+  <button type="button" class="tab-btn" role="tab" id="tabbtn-invoice" aria-controls="tab-invoice" aria-selected="false" data-tab="invoice">③ 청구서 발행</button>
+  <button type="button" class="tab-btn" role="tab" id="tabbtn-guide" aria-controls="tab-guide" aria-selected="false" data-tab="guide">④ 2027 안내</button>
+</nav>
+
+<main id="main">
+  <!-- ============ ① 계산기 ============ -->
+  <section id="tab-calc" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-calc">
+    <div class="hero">
+      <p class="eyebrow">2026-12-20 공식 확인 · 현행 확정 세율 3.3% · 2027 개정안(미공포) 예상 2.2%</p>
+      <h1>프리랜서 원천징수 계산기 <span class="h1-sub">현행 확정 3.3% 기본 · 2027 개정안(미공포) 예상 2.2%는 선택 시뮬레이션</span></h1>
+      <p class="lede">2026년 12월 2일 국회 본회의를 통과한 소득세법 개정안(의안번호 2223414)은 인적용역 사업소득 원천징수세율을 3%에서 2%(지방소득세 포함 3.3% → 2.2%)로 낮추고 <strong>2027년 1월 1일 이후 지급분</strong>부터 적용할 예정입니다.
+        <strong>다만 2026-12-20 현재 이 개정안은 공포되지 않았습니다.</strong> 그래서 이 계산기는 기본적으로 <strong>현행 확정 세율 3.3%</strong>를 적용하고, 2.2%는 아래 체크박스를 켰을 때만 적용하는 <strong>개정안(미공포) 예상 시뮬레이션</strong>으로 보여 줍니다.</p>
+    </div>
+
+    <div class="calc-grid">
+      <form class="card form-card" id="calc-form" novalidate>
+        <h2 class="card-title">지급 조건</h2>
+
+        <div class="field">
+          <label for="calc-date">지급일 <span class="req">*</span></label>
+          <input type="date" id="calc-date" name="calc-date" required>
+          <p class="hint" id="calc-date-hint">2026-12-20 현재 공포된 현행 세율은 지급일과 관계없이 3.3%입니다. 2027-01-01 이후 지급분의 2.2% 개정안은 미공포 상태입니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="calc-type">소득구분 <span class="req">*</span></label>
+          <select id="calc-type" name="calc-type"></select>
+          <p class="hint" id="calc-type-hint">계속·반복적으로 제공하는 인적용역(외주·강의·디자인·개발·배달 등)은 일반 사업소득입니다.</p>
+        </div>
+
+        <fieldset class="field mode-field">
+          <legend>계산 방식</legend>
+          <label class="radio"><input type="radio" name="calc-mode" id="mode-gross" value="gross" checked> <span>지급액(세전) → 실수령액</span></label>
+          <label class="radio"><input type="radio" name="calc-mode" id="mode-net" value="net"> <span>받고 싶은 실수령액(세후) → 지급액 역산</span></label>
+        </fieldset>
+
+        <fieldset class="field sim-field">
+          <legend>2027 개정안 시뮬레이션 (선택)</legend>
+          <label class="check" for="calc-sim"><input type="checkbox" id="calc-sim" name="calc-sim"> <span><strong>개정안(미공포) 예상 2.2% 시뮬레이션</strong> — 2027-01-01 이후 지급분에 2.2% 적용</span></label>
+          <p class="hint" id="calc-sim-hint">기본값은 꺼짐(현행 확정 3.3%)입니다. 켜면 2026-12-02 국회 본회의를 통과한 개정안(의안번호 2223414)을 전제로 한 예상치를 계산하며, 2026-12-20 현재 공포 전이어서 법적 효력은 없습니다.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="calc-amount" id="calc-amount-label">지급액(세전, 원) <span class="req">*</span></label>
+          <input type="text" id="calc-amount" name="calc-amount" inputmode="numeric" autocomplete="off" placeholder="예: 1000000">
+          <div class="quick-row" aria-label="빠른 금액">
+            <button type="button" class="chip quick-amount" data-amount="500000">50만</button>
+            <button type="button" class="chip quick-amount" data-amount="1000000">100만</button>
+            <button type="button" class="chip quick-amount" data-amount="3000000">300만</button>
+            <button type="button" class="chip quick-amount" data-amount="5000000">500만</button>
+            <button type="button" class="chip quick-amount" data-amount="10000000">1,000만</button>
+          </div>
+          <p class="hint">원 단위 정수만 입력하세요. 쉼표는 자동으로 제거됩니다.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="calc-client">거래처 <span class="opt">선택</span></label>
+            <input type="text" id="calc-client" maxlength="80" autocomplete="off" placeholder="예: (주)한결소프트">
+          </div>
+          <div class="field">
+            <label for="calc-desc">내용 <span class="opt">선택</span></label>
+            <input type="text" id="calc-desc" maxlength="120" autocomplete="off" placeholder="예: 2026년 12월분 디자인">
+          </div>
+        </div>
+
+        <p class="error" id="calc-error" role="alert" hidden></p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-add-ledger">정산일지에 추가</button>
+          <button type="button" class="btn btn-ghost" id="btn-to-invoice">이 금액으로 청구서 만들기</button>
+        </div>
+        <p class="toast" id="calc-toast" role="status" hidden></p>
+      </form>
+
+      <section class="card result-card" aria-live="polite" aria-atomic="false">
+        <h2 class="card-title">계산 결과</h2>
+        <p class="result-headline" id="result-headline">지급일을 선택하고 금액을 입력하세요</p>
+        <p class="result-note" id="result-note">모든 계산은 이 브라우저 안에서만 처리됩니다.</p>
+
+        <div class="big-number">
+          <span class="big-label" id="result-net-label">실수령액</span>
+          <strong class="big-value" id="result-net">—</strong>
+        </div>
+
+        <dl class="breakdown">
+          <div class="breakdown-row">
+            <dt id="result-gross-label">지급액(세전)</dt>
+            <dd id="result-gross">—</dd>
+          </div>
+          <div class="breakdown-row" id="row-other-income" hidden>
+            <dt id="result-other-label">기타소득금액 (지급액 × 40% · 필요경비 60% 공제)</dt>
+            <dd id="result-other-income">—</dd>
+          </div>
+          <div class="breakdown-row">
+            <dt>소득세 <span class="rate-tag" id="result-income-rate"></span></dt>
+            <dd id="result-income-tax">—</dd>
+          </div>
+          <div class="breakdown-row">
+            <dt>지방소득세 <span class="rate-tag" id="result-local-rate"></span></dt>
+            <dd id="result-local-tax">—</dd>
+          </div>
+          <div class="breakdown-row is-total">
+            <dt>원천징수 합계</dt>
+            <dd id="result-total-tax">—</dd>
+          </div>
+          <div class="breakdown-row" id="row-vat" hidden>
+            <dt>부가가치세 (10%)</dt>
+            <dd id="result-vat">—</dd>
+          </div>
+          <div class="breakdown-row" id="row-billed" hidden>
+            <dt>청구 총액 (공급가액 + 부가세)</dt>
+            <dd id="result-billed">—</dd>
+          </div>
+        </dl>
+
+        <p class="notice notice-amber" id="result-exempt" hidden></p>
+        <p class="notice notice-amber" id="result-sim-notice" hidden></p>
+        <p class="notice notice-blue" id="result-basis-note">기본 계산은 2026-12-20 현재 공포된 <strong>현행 확정 세율 3.3%</strong> 기준입니다. 아래 비교표의 2.2%는 국회를 통과했지만 아직 <strong>공포되지 않은 개정안의 예상치</strong>입니다.</p>
+
+        <div class="compare-box" id="compare-box" hidden>
+          <h3>현행 확정 3.3% vs 개정안(미공포) 예상 2.2% <span class="compare-sub">(같은 지급액 기준 · 2026-12-20 확인)</span></h3>
+          <table class="mini-table">
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">현행 확정 세율<br><span class="th-sub">3.3% (지급일 무관)</span></th><th scope="col">개정안(미공포) 예상<br><span class="th-sub">2027-01-01 이후 지급 · 2.2%</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">소득세</th><td id="cmp33-income">—</td><td id="cmp22-income">—</td></tr>
+              <tr><th scope="row">지방소득세</th><td id="cmp33-local">—</td><td id="cmp22-local">—</td></tr>
+              <tr><th scope="row">원천징수 합계</th><td id="cmp33-total">—</td><td id="cmp22-total">—</td></tr>
+              <tr class="is-em"><th scope="row">실수령액</th><td id="cmp33-net">—</td><td id="cmp22-net">—</td></tr>
+            </tbody>
+          </table>
+          <p class="compare-diff" id="compare-diff">—</p>
+        </div>
+
+        <p class="fineprint">※ 소득세·지방소득세는 각각 10원 미만을 절사합니다. 기본 계산은 2026-12-20 현재 공포·시행 중인 소득세법(법률 제21221호) 제129조 제1항 제3호(원천징수대상 사업소득 3%) 기준입니다. 2027-01-01 이후 지급분의 2.2% 인하 개정안(의안번호 2223414)은 2026-12-20 현재 공포 전이어서 체크박스를 켠 시뮬레이션에서만 예상치로 표시합니다. 참고용 계산이며 세무·법률 자문이 아닙니다.</p>
+      </section>
+    </div>
+
+    <section class="card info-strip" aria-label="2027년 한눈에">
+      <h2 class="card-title">2027년, 무엇이 바뀌나요? (2026-12-20 기준)</h2>
+      <div class="three-col">
+        <div class="mini-card">
+          <span class="pill pill-blue">현행 확정 · 일반 프리랜서</span>
+          <p class="mini-big"><strong>3.3%</strong> (지급일 무관)</p>
+          <p>2026-12-20 현재 공포된 소득세법(법률 제21221호) 제129조 제1항 제3호는 소득세 3% + 지방소득세 0.3% = 3.3%입니다. 공포 전까지는 2027년 지급분에도 3.3%가 법정 세율입니다.</p>
+        </div>
+        <div class="mini-card">
+          <span class="pill pill-amber">개정안(미공포) 예상</span>
+          <p class="mini-big">3.3% → <strong>2.2%</strong> 예정</p>
+          <p>2026-12-02 국회 본회의를 통과한 개정안(의안번호 2223414)이 공포·시행되면 2027-01-01 이후 지급분부터 소득세 2% + 지방소득세 0.2%. 100만 원이면 실수령 967,000원 → <strong>978,000원</strong>(+11,000원). 2026-12-11 정부 이송, 공포 전입니다.</p>
+        </div>
+        <div class="mini-card">
+          <span class="pill pill-teal">변동 없음</span>
+          <p class="mini-big">3.3% 유지 · 기타소득 8.8% / 22%</p>
+          <p>의료보건용역, 보험모집인, 방문판매원·후원방문판매원, 음료품 계약배달 판매원은 개정안에서도 3.3% 유지입니다. 기타소득은 8.8%이며, 필요경비 60%가 적용되는 기타소득(원고료·일시 강연료 등)은 기타소득금액 50,000원 이하(지급액 125,000원 이하)가 과세최저한으로 0원입니다. 필요경비가 적용되지 않는 기타소득은 지급액 50,000원 이하만 0원이고 그 초과분은 22%입니다.</p>
+        </div>
+      </div>
+      <p class="notice notice-amber">2026-12-20 현재 이 개정안은 <strong>공포 전</strong>입니다. 국회 의안정보시스템에는 2026-12-02 본회의 원안가결·2026-12-11 정부 이송까지만 기록되어 있고, 국가법령정보센터 현행 소득세법 제129조는 3% 그대로입니다. 그래서 이 사이트는 확정되지 않은 세율을 자동 적용하지 않습니다.</p>
+    </section>
+  </section>
+
+  <!-- ============ ② 정산일지 ============ -->
+  <section id="tab-ledger" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-ledger" hidden>
+    <div class="hero">
+      <p class="eyebrow">지급 건별 세율·신고 기한 자동 정리</p>
+      <h2 class="h1">정산일지</h2>
+      <p class="lede">지급 건을 한 줄씩 쌓아 두면 2026년·2027년 지급분을 나눠 합계를 내고, 건별 원천세 신고 기한까지 표시합니다. 기본 계산은 <strong>현행 확정 세율 3.3%</strong>이며, ① 계산기의 <strong>개정안(미공포) 예상 2.2% 시뮬레이션</strong> 체크박스를 켜면 2027-01-01 이후 지급분에 예상 2.2%를 임시로 반영합니다. 입력 내용은 이 브라우저에만 저장됩니다.</p>
+    </div>
+    <p class="notice notice-blue">기본 정산일지는 2026-12-20 현재 공포된 현행 세율(일반 인적용역 3.3%) 기준입니다. 2.2% 인하 개정안(의안번호 2223414)은 공포 전입니다.</p>
+    <p class="notice notice-amber" id="ledger-sim-notice" hidden></p>
+
+    <div class="summary-grid" aria-label="정산 요약">
+      <div class="card summary-card">
+        <span class="summary-label">총 지급액</span>
+        <strong id="sum-gross">0원</strong>
+        <span class="summary-sub" id="sum-count">0건</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">총 원천징수</span>
+        <strong id="sum-withholding">0원</strong>
+        <span class="summary-sub" id="sum-withholding-sub">소득세 + 지방소득세</span>
+      </div>
+      <div class="card summary-card is-em">
+        <span class="summary-label">총 실수령액</span>
+        <strong id="sum-net">0원</strong>
+        <span class="summary-sub" id="sum-net-sub">부가세 별도</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">연도 구분</span>
+        <strong id="sum-2027">2027: 0원</strong>
+        <span class="summary-sub" id="sum-2026">2026: 0원</span>
+      </div>
+    </div>
+
+    <div class="toolbar no-print">
+      <button type="button" class="btn btn-primary" id="btn-csv">CSV 내보내기</button>
+      <button type="button" class="btn btn-ghost" id="btn-json">JSON 저장</button>
+      <label class="btn btn-ghost file-label" for="file-import">JSON 불러오기</label>
+      <input type="file" id="file-import" accept="application/json,.json" hidden>
+      <button type="button" class="btn btn-ghost" id="btn-sample">예시 3건 넣기</button>
+      <button type="button" class="btn btn-danger-ghost" id="btn-clear">전체 삭제</button>
+    </div>
+    <p class="toast" id="ledger-toast" role="status" hidden></p>
+
+    <div class="card table-card">
+      <h3 class="card-title">지급 내역</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="ledger-table">
+          <thead>
+            <tr>
+              <th scope="col">지급일</th>
+              <th scope="col">거래처</th>
+              <th scope="col">내용</th>
+              <th scope="col">소득구분</th>
+              <th scope="col" class="num">지급액</th>
+              <th scope="col" class="num">원천징수</th>
+              <th scope="col" class="num">실수령액</th>
+              <th scope="col">원천세 신고기한</th>
+              <th scope="col" class="no-print">관리</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="ledger-empty">아직 기록이 없습니다. <strong>① 계산기</strong>에서 지급 건을 추가하거나 <strong>예시 3건 넣기</strong>를 눌러 보세요.</p>
+    </div>
+
+    <div class="card table-card" id="monthly-section" hidden>
+      <h3 class="card-title">월별 합계 · 신고 일정</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="monthly-table">
+          <thead>
+            <tr>
+              <th scope="col">지급월</th>
+              <th scope="col" class="num">건수</th>
+              <th scope="col" class="num">지급액</th>
+              <th scope="col" class="num">원천징수</th>
+              <th scope="col" class="num">실수령액</th>
+              <th scope="col">원천세 신고·납부</th>
+              <th scope="col">간이지급명세서(사업소득)</th>
+            </tr>
+          </thead>
+          <tbody id="monthly-body"></tbody>
+        </table>
+      </div>
+      <p class="fineprint">※ 원천세 신고·납부는 지급한 달의 다음 달 10일, 간이지급명세서(사업소득)는 다음 달 말일이 법정 기한입니다. 주말·공휴일·대체공휴일·노동절(2026·2027년 월력요항 기준)은 다음 평일로 보정했으며, 임시공휴일은 반영하지 않았습니다. 예: 2026년 1월 지급분 간이지급명세서 <strong>2026-03-03</strong>(3/2 삼일절 대체공휴일), 2027년 9월 지급분 원천세 <strong>2027-10-12</strong>(10/11 한글날 대체공휴일). 기타소득 중 간이지급명세서(기타소득) 대상은 소득세법 제21조 제1항 제19호(일시적 강연료·자문료 등)이고, 원고료·사례금 등은 지급명세서 대상입니다. 세금계산서 발행 거래는 원천세 신고 대상이 아닙니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ ③ 청구서 발행 ============ -->
+  <section id="tab-invoice" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-invoice" hidden>
+    <div class="hero no-print">
+      <p class="eyebrow">A4 인쇄 · PDF 저장</p>
+      <h2 class="h1">청구서 발행</h2>
+      <p class="lede">공급자 정보는 한 번 입력해 두면 다음부터 자동으로 채워집니다. 원천징수 대상이면 <strong>실지급액(입금하실 금액)</strong>을, 세금계산서 거래면 <strong>부가세 포함 청구 총액</strong>을 표시합니다.</p>
+    </div>
+
+    <div class="invoice-layout">
+      <form class="card invoice-form no-print" id="invoice-form" novalidate>
+        <h3 class="card-title">내 정보 (공급자)</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label for="my-name">상호 / 성명</label>
+            <input type="text" id="my-name" maxlength="60" autocomplete="name" placeholder="예: 홍길동 디자인">
+          </div>
+          <div class="field">
+            <label for="my-bizno">사업자등록번호 <span class="opt">선택</span></label>
+            <input type="text" id="my-bizno" maxlength="20" inputmode="numeric" placeholder="000-00-00000">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="my-contact">연락처</label>
+            <input type="text" id="my-contact" maxlength="40" inputmode="tel" placeholder="010-0000-0000">
+          </div>
+          <div class="field">
+            <label for="my-email">이메일</label>
+            <input type="email" id="my-email" maxlength="80" autocomplete="email" placeholder="me@example.com">
+          </div>
+        </div>
+        <div class="field">
+          <label for="my-address">주소 <span class="opt">선택</span></label>
+          <input type="text" id="my-address" maxlength="120" autocomplete="street-address" placeholder="서울시 …">
+        </div>
+        <div class="field">
+          <label for="my-bank">입금 계좌</label>
+          <input type="text" id="my-bank" maxlength="100" placeholder="예: 국민은행 123-456-789012 (예금주: 홍길동)">
+        </div>
+
+        <h3 class="card-title card-title-gap">청구서 내용</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label for="inv-client">거래처명 <span class="req">*</span></label>
+            <input type="text" id="inv-client" maxlength="80" placeholder="예: (주)한결소프트">
+          </div>
+          <div class="field">
+            <label for="inv-client-person">담당자 / 연락처 <span class="opt">선택</span></label>
+            <input type="text" id="inv-client-person" maxlength="60" placeholder="예: 김도현 팀장">
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="inv-no">문서번호</label>
+            <input type="text" id="inv-no" maxlength="30" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="inv-issue">발행일</label>
+            <input type="date" id="inv-issue">
+          </div>
+          <div class="field">
+            <label for="inv-due">지급기한</label>
+            <input type="date" id="inv-due">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="inv-paydate">지급 예정일 <span class="hint-inline">(세율 기준)</span></label>
+            <input type="date" id="inv-paydate">
+          </div>
+          <div class="field">
+            <label for="inv-type">소득구분</label>
+            <select id="inv-type"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inv-desc">품목 / 내용 <span class="req">*</span></label>
+          <input type="text" id="inv-desc" maxlength="120" placeholder="예: 2026년 12월분 브랜드 디자인">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="inv-qty">수량</label>
+            <input type="number" id="inv-qty" min="1" step="1" value="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="inv-price">단가(원)</label>
+            <input type="text" id="inv-price" inputmode="numeric" autocomplete="off" placeholder="예: 1000000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="inv-memo">비고 <span class="opt">선택</span></label>
+          <textarea id="inv-memo" rows="2" maxlength="300" placeholder="예: 입금 시 청구서 번호를 기재해 주세요."></textarea>
+        </div>
+
+        <p class="error" id="invoice-error" role="alert" hidden></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-inv-print">인쇄 / PDF 저장</button>
+          <button type="button" class="btn btn-ghost" id="btn-inv-save">내 정보 저장</button>
+          <button type="button" class="btn btn-danger-ghost" id="btn-clear-all">저장 데이터 전체 삭제</button>
+        </div>
+        <p class="hint">내 정보·청구서 초안·정산일지 모두 이 브라우저의 저장소(localStorage)에만 있습니다. “저장 데이터 전체 삭제”를 누르면 저장된 모든 내용이 삭제됩니다.</p>
+        <p class="toast" id="invoice-toast" role="status" hidden></p>
+      </form>
+
+      <div class="invoice-preview-wrap">
+        <p class="preview-label no-print">미리보기 (A4)</p>
+        <article class="sheet" id="invoice-sheet" aria-label="청구서 미리보기">
+          <header class="sheet-head">
+            <div>
+              <p class="sheet-kicker">INVOICE</p>
+              <h3 class="sheet-title">청구서</h3>
+            </div>
+            <dl class="sheet-meta">
+              <div><dt>문서번호</dt><dd id="sheet-no">INV-2026-001</dd></div>
+              <div><dt>발행일</dt><dd id="sheet-issue">—</dd></div>
+              <div><dt>지급기한</dt><dd id="sheet-due">—</dd></div>
+            </dl>
+          </header>
+
+          <div class="sheet-parties">
+            <section>
+              <h4>공급자</h4>
+              <p class="party-name" id="sheet-from-name">—</p>
+              <p class="party-line" id="sheet-from-bizno" hidden></p>
+              <p class="party-line" id="sheet-from-contact"></p>
+              <p class="party-line" id="sheet-from-email"></p>
+              <p class="party-line" id="sheet-from-address"></p>
+            </section>
+            <section>
+              <h4>공급받는 자</h4>
+              <p class="party-name" id="sheet-to-name">—</p>
+              <p class="party-line" id="sheet-to-person"></p>
+            </section>
+          </div>
+
+          <table class="sheet-table">
+            <thead>
+              <tr><th scope="col">No.</th><th scope="col">품목 / 내용</th><th scope="col" class="num">수량</th><th scope="col" class="num">단가</th><th scope="col" class="num">공급가액</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td id="sheet-desc">—</td>
+                <td class="num" id="sheet-qty">1</td>
+                <td class="num" id="sheet-price">0</td>
+                <td class="num" id="sheet-amount">0</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="sheet-totals">
+            <dl class="sheet-totals-list">
+              <div><dt>공급가액</dt><dd id="sheet-supply">0원</dd></div>
+              <div id="sheet-vat-row" hidden><dt>부가가치세 (10%)</dt><dd id="sheet-vat">0원</dd></div>
+              <div id="sheet-withhold-block">
+                <div class="sub"><dt>소득세 <span id="sheet-income-rate"></span></dt><dd id="sheet-income-tax">0원</dd></div>
+                <div class="sub"><dt>지방소득세</dt><dd id="sheet-local-tax">0원</dd></div>
+                <div class="sub"><dt>원천징수 합계</dt><dd id="sheet-withholding">0원</dd></div>
+              </div>
+            </dl>
+            <div class="sheet-final">
+              <span id="sheet-final-label">입금하실 금액(실수령액)</span>
+              <strong id="sheet-final">0원</strong>
+            </div>
+          </div>
+
+          <p class="sheet-rate-note" id="sheet-rate-note">—</p>
+          <p class="sheet-bank" id="sheet-bank" hidden></p>
+          <p class="sheet-memo" id="sheet-memo" hidden></p>
+
+          <footer class="sheet-foot">
+            <p>이 청구서는 거래 대금 청구를 위한 문서이며, 부가가치세법상 세금계산서가 아닙니다. 세금계산서가 필요한 거래는 홈택스 등에서 별도로 발급하세요.</p>
+            <p id="sheet-issued-by">정산하는 날로 작성</p>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ④ 2027 안내 ============ -->
+  <section id="tab-guide" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-guide" hidden>
+    <div class="hero">
+      <p class="eyebrow">2026-12-20 공식 자료 확인 · 국회 의안정보시스템 · 국가법령정보센터 · 전자관보</p>
+      <h2 class="h1">2027년 원천징수 2.2% 개정안 — 2026-12-20 기준 공포 전</h2>
+      <p class="lede">2026년 12월 2일 국회 본회의에서 통과된 소득세법 개정안(의안번호 2223414)은 인적용역 사업소득 원천징수세율을 소득세 3% → 2%(지방소득세 포함 3.3% → 2.2%)로 내리고 <strong>2027년 1월 1일 이후 지급분</strong>부터 적용할 예정입니다. 하지만 <strong>2026-12-20 현재 공포되지 않았습니다.</strong> 현행 법률은 3% 그대로이므로, 이 사이트는 현행 확정 3.3%를 기본으로 계산하고 2.2%는 체크박스로 켜는 예상 시뮬레이션으로만 제공합니다.</p>
+    </div>
+
+    <div class="guide-grid">
+      <section class="card guide-wide">
+        <h3 class="card-title">공식 확인 결과 (2026-12-20)</h3>
+        <div class="table-wrap">
+          <table class="data-table guide-table">
+            <thead><tr><th scope="col">확인 항목</th><th scope="col">확인 결과</th><th scope="col">공식 출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">의안</th><td>소득세법 일부개정법률안(대안), 의안번호 2223414 (재정경제기획위원장, 2026-12-01 제안)</td><td>국회 의안정보시스템</td></tr>
+              <tr><th scope="row">본회의 의결</th><td>2026-12-02 제439회 국회(정기회) 제14차 본회의 <strong>원안가결</strong></td><td>국회 의안정보시스템</td></tr>
+              <tr><th scope="row">정부 이송</th><td>2026-12-11 (심사진행단계 ‘정부이송’ 현재 진행중)</td><td>국회 의안정보시스템</td></tr>
+              <tr><th scope="row"><strong>공포 여부</strong></th><td><strong>미공포</strong> — 공포 단계·공포일·법률 제호가 확인되지 않음</td><td>국회 의안정보시스템 · 국가법령정보센터 · 전자관보</td></tr>
+              <tr><th scope="row">현행 법률</th><td>소득세법 [시행 2026-07-01] [법률 제21221호, 2025-12-23 일부개정] 제129조 제1항 제3호: 원천징수대상 사업소득 <strong>100분의 3</strong></td><td>법제처 국가법령정보센터</td></tr>
+              <tr><th scope="row">기타소득 과세최저한</th><td>소득세법 제84조 제3호: 그 밖의 기타소득금액이 건별로 <strong>5만원 이하</strong>이면 과세하지 않음. 필요경비 60% 적용 대상(시행령 제87조 제1호의2 — 원고료·일시 강연료 등)은 <strong>지급액 125,000원 이하</strong>(기타소득금액 50,000원)까지 0원, 125,001원부터 과세</td><td>법제처 국가법령정보센터 · 국세청</td></tr>
+              <tr><th scope="row">2026년 12월 공포된 소득세법</th><td>없음 — 최신 공포는 법률 제21548호(2026-04-21, 관보 제21223호, 제59조의2 자녀세액공제 연령)</td><td>대한민국 전자관보 · 국가법령정보센터</td></tr>
+              <tr><th scope="row">예정 시행일 (의결안)</th><td>2027-01-01 (부칙 제1조)</td><td>의안 2223414 원문</td></tr>
+              <tr><th scope="row">적용례 (의결안)</th><td>시행 이후 원천징수의무자가 소득을 지급하는 경우부터 (부칙 제16조) — 일한 날이 아니라 지급일 기준</td><td>의안 2223414 원문</td></tr>
+              <tr><th scope="row">참고 (공포 전 단계)</th><td>2026-12-15 국무회의에서 세법개정안 공포안을 의결한 것으로 보도됨. 공포안 의결은 공포 자체가 아니며, 관보 게재·법률 제호가 확인되기 전에는 효력이 없음</td><td>조세일보 등 보도(참고)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fineprint">※ 확인 시각: 2026-12-20. 대한민국 전자관보는 2026-12-20(일) 관보가 발행되지 않았고, 최신 관보는 제21386호(2026-12-18)입니다. 전자관보에서 ‘소득세법 일부개정법률’을 검색한 법률 결과의 최신 항목은 법률 제21548호(2026-04-21)였습니다. 참고: 2027-01-01 시행 소득세법에서 가상자산소득금액 과세최저한이 제84조 제3호로 신설되면서, 그 밖의 기타소득금액 5만원 이하 기준은 제84조 제4호로 조 번호가 바뀝니다(내용 동일).</p>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">한눈에 보는 세율 (현행 vs 개정안 예상)</h3>
+        <div class="table-wrap">
+          <table class="data-table guide-table">
+            <thead><tr><th scope="col">구분</th><th scope="col">현행 확정<br>(2026-12-20)</th><th scope="col">개정안(미공포) 예상<br>(2027-01-01 이후 지급분)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">일반 인적용역 사업소득<br><span class="cell-sub">강의·저술·디자인·개발·번역·배달 등</span></th><td><strong>3.3%</strong><br><span class="cell-sub">소득세 3% + 지방 0.3%</span></td><td><strong>2.2% 예상</strong><br><span class="cell-sub">소득세 2% + 지방 0.2% (미공포)</span></td></tr>
+              <tr><th scope="row">의료보건용역</th><td>3.3%</td><td>3.3% 유지 (개정안)<br><span class="cell-sub">범위는 시행령에서 정함</span></td></tr>
+              <tr><th scope="row">보험모집인 · 방문판매원(후원 포함) · 음료품 계약배달 판매원</th><td>3.3%</td><td>3.3% 유지 (개정안)</td></tr>
+              <tr><th scope="row">외국인 직업운동가 (프로스포츠구단 계약)</th><td>22%</td><td>22% 유지 (개정안)</td></tr>
+              <tr><th scope="row">기타소득 (일시 강연료·원고료 등 · 필요경비 60% 적용)</th><td>8.8%<br><span class="cell-sub">기타소득금액 50,000원 이하 = 지급액 125,000원 이하 0원</span></td><td>8.8% (변동 없음)<br><span class="cell-sub">과세최저한 동일</span></td></tr>
+              <tr><th scope="row">기타소득 (필요경비 미적용 · 사례금 등)</th><td>22%<br><span class="cell-sub">지급액 50,000원 이하 0원</span></td><td>22% (변동 없음)</td></tr>
+              <tr><th scope="row">세금계산서 발행 과세사업자</th><td>원천징수 없음<br><span class="cell-sub">부가세 10% 별도</span></td><td>원천징수 없음<br><span class="cell-sub">부가세 10% 별도</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">기준은 '일한 날'이 아니라 '지급일' (개정안 적용례)</h3>
+        <div class="table-wrap">
+          <table class="data-table guide-table">
+            <thead><tr><th scope="col">일한 때</th><th scope="col">지급한 날</th><th scope="col">현행 확정</th><th scope="col">개정안(미공포) 예상</th></tr></thead>
+            <tbody>
+              <tr><td>2026년 12월</td><td>2026-12-31</td><td>3.3%</td><td>3.3%</td></tr>
+              <tr><td>2026년 12월</td><td>2027-01-10</td><td>3.3%</td><td><strong>2.2% 예상</strong></td></tr>
+              <tr><td>2027년 1월</td><td>2026-12-28 (미리 지급)</td><td>3.3%</td><td>3.3%</td></tr>
+              <tr><td>2027년 1월</td><td>2027-01-25</td><td>3.3%</td><td><strong>2.2% 예상</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="notice notice-blue">개정안 부칙 제16조는 “이 법 시행 이후 원천징수의무자가 소득을 지급하는 경우부터” 적용한다고 정하고 있습니다. 다만 <strong>2026-12-20 현재 공포 전</strong>이므로, 공포 전에 지급하는 분에는 현행 확정 세율 3.3%가 적용됩니다. 같은 계약에서도 <strong>회차별 지급일</strong>에 따라 세율이 달라질 수 있습니다.</p>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">계산 규칙 (이 도구가 쓰는 방식)</h3>
+        <ul class="guide-list">
+          <li><strong>기본 계산(현행 확정)</strong>: 지급일과 관계없이 일반 인적용역 사업소득은 소득세 3% + 지방소득세 0.3% = <strong>3.3%</strong>.</li>
+          <li><strong>개정안 예상 시뮬레이션</strong>: 체크박스를 켜면 2027-01-01 이후 지급분에 한해 소득세 2% + 지방소득세 0.2% = <strong>2.2%</strong>를 예상치로 적용. 2026-12-31까지 지급분은 시뮬레이션에서도 3.3%.</li>
+          <li><strong>소득세</strong> = 지급액 × 세율 → <strong>10원 미만 절사</strong>, <strong>지방소득세</strong> = 소득세 × 10% → <strong>10원 미만 절사</strong></li>
+          <li><strong>실수령액</strong> = 지급액 − 소득세 − 지방소득세</li>
+          <li>계속·반복적으로 공급하는 인적용역 사업소득(일반 사업소득)은 2024년 7월 1일 지급분부터 <strong>소액부징수(1,000원 미만 면제)가 적용되지 않아</strong> 소액이라도 원천징수합니다. 의료보건용역 등 그 밖의 원천징수대상 사업소득에 소액부징수(제86조·시행령 제149조의3)가 적용되는지는 지급처·홈택스에서 확인하세요.</li>
+          <li><strong>기타소득(8.8%)</strong> = 필요경비 60%가 적용되는 기타소득(시행령 제87조 제1호의2 — 원고료, 고용관계 없이 일시적으로 제공하는 강연료 등)은 지급액의 40%를 기타소득금액으로 보고 × 20%(소득세) + 그 10%(지방소득세). <strong>기타소득금액이 건별 50,000원 이하(지급액 125,000원 이하)이면 과세최저한(소득세법 제84조 제3호)으로 0원</strong>이고, 지급액 125,001원부터 과세합니다(예: 125,010원 → 소득세 10,000원 + 지방소득세 1,000원 = 11,000원).</li>
+          <li><strong>기타소득(필요경비 미적용, 22%)</strong> = 사례금 등 필요경비 60%가 적용되지 않는 기타소득은 지급액 전액이 기타소득금액이므로 <strong>지급액 50,000원 이하만 0원</strong>이고, 50,010원부터 소득세 20% + 지방소득세 2% = 22%가 과세됩니다. (필요경비 60% 대상과 지급액 기준이 2.5배 차이)</li>
+          <li><strong>세금계산서 거래</strong> = 원천징수 없음. 공급가액의 10%를 부가세로 더해 청구합니다.</li>
+          <li>원천징수는 미리 내는 세금입니다. 최종 세금은 다음 해 5월 종합소득세 신고에서 정산되므로, 개정안이 시행되어 2.2%로 덜 뗀 만큼 환급이 줄거나 더 낼 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">신고·제출 일정</h3>
+        <ul class="guide-list">
+          <li><strong>원천세 신고·납부</strong>: 지급한 달의 다음 달 10일 (주말·공휴일·대체공휴일·노동절이면 다음 평일). 2027년 1월 지급분은 2027-02-10까지, 2027년 9월 지급분은 10월 10일이 일요일이고 10월 11일이 한글날 대체공휴일이어서 <strong>2027-10-12(화)</strong>가 기한입니다.</li>
+          <li><strong>간이지급명세서(사업소득)</strong>: 지급한 달의 다음 달 말일. 2027년 1월 지급분은 2월 28일이 일요일·3월 1일이 삼일절이어서 <strong>2027-03-02(화)</strong>가 기한입니다.</li>
+          <li><strong>간이지급명세서(기타소득)</strong>: 일시적 인적용역 대가(소득세법 제21조 제1항 제19호 — 일시 강연료·자문료 등)는 다음 달 말일까지 제출합니다. 원고료(제15호)·사례금(제17호) 등은 연간 지급명세서 대상이므로 홈택스 안내를 확인하세요.</li>
+          <li><strong>지급명세서(기타소득 등)</strong>: 다음 연도 2월 말일. 세부 기한은 홈택스·국세청 안내를 확인하세요.</li>
+          <li>지급명세서·간이지급명세서를 늦게 내면 가산세가 붙을 수 있습니다. 실제 기한은 홈택스·국세청 세무일정에서 최종 확인하세요.</li>
+        </ul>
+      </section>
+
+      <section class="card guide-wide">
+        <h3 class="card-title">자주 묻는 질문</h3>
+        <details open>
+          <summary>지금(2026-12-20)은 몇 %를 떼나요?</summary>
+          <p><strong>현행 확정 세율 3.3%</strong>입니다. 2026-12-20 현재 공포·시행 중인 소득세법(법률 제21221호) 제129조 제1항 제3호는 원천징수대상 사업소득에 <strong>100분의 3</strong>을 적용합니다. 2.2% 인하 개정안은 국회를 통과했지만 아직 공포되지 않아 자동 적용하지 않습니다.</p>
+        </details>
+        <details>
+          <summary>2.2% 개정안은 공포됐나요?</summary>
+          <p><strong>2026-12-20 현재 공포 전입니다.</strong> 국회 의안정보시스템의 의안번호 2223414는 2026-12-02 본회의 원안가결, 2026-12-11 정부 이송 단계이며 공포일·법률 제호가 없습니다. 국가법령정보센터의 현행 소득세법 제129조는 3% 그대로이고, 전자관보에도 2026년 12월 공포된 소득세법 개정법률이 없습니다. 2026-12-15 국무회의에서 공포안을 의결한 것으로 보도되었지만, 공포안 의결과 공포(관보 게재)는 다릅니다.</p>
+        </details>
+        <details>
+          <summary>12월에 일한 대금을 1월에 받으면 3.3%인가요, 2.2%인가요?</summary>
+          <p>개정안이 지금 그대로 공포·시행되면 부칙 제16조(시행 이후 지급분부터 적용)에 따라 <strong>2027-01-01 이후 지급분은 2.2%</strong>가 됩니다. 일한 날·마감일이 아니라 실제 지급일이 기준입니다. 다만 <strong>2026-12-20 현재는 공포 전</strong>이므로 지금 지급하는 분에는 현행 확정 3.3%가 적용됩니다. 이 사이트는 공포가 확인되면 그때 갱신합니다.</p>
+        </details>
+        <details>
+          <summary>세율이 내려가면 내 세금도 줄어드나요?</summary>
+          <p>아니요. 원천징수는 미리 떼는 세금이고 최종 세액은 다음 해 5월 종합소득세 신고에서 정해집니다. 매달 통장에 들어오는 돈은 늘지만, 그만큼 환급이 줄거나 5월에 더 낼 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>저는 3.3%가 그대로인가요?</summary>
+          <p>의료보건용역, 보험모집인, 방문판매원·후원방문판매원, 음료품 계약배달 판매원은 현행 3.3%이며, 국회를 통과한 개정안에서도 3% 유지입니다. 의료보건용역의 구체적 범위는 시행령에서 정하므로 지급처에 소득구분을 확인하세요.</p>
+        </details>
+        <details>
+          <summary>사업자등록을 하고 세금계산서를 발행하면요?</summary>
+          <p>부가가치세 과세사업자가 세금계산서를 발행하는 거래는 원천징수 대상이 아닙니다. 이 개정과 관계없이 공급가액에 부가세 10%를 더해 청구합니다.</p>
+        </details>
+        <details>
+          <summary>실수령액을 먼저 정하고 계약금액을 정하려면?</summary>
+          <p>계산기에서 <strong>받고 싶은 실수령액(세후) → 지급액 역산</strong>을 고르세요. 10원 절사를 반영해 목표 금액 이상이 되는 가장 작은 지급액을 찾아 줍니다. 예: 실수령 300만 원 → 현행 확정 3.3% 기준 3,102,370원, 개정안(미공포) 예상 2.2% 기준 3,067,470원.</p>
+        </details>
+        <details>
+          <summary>기타소득 과세최저한(5만 원)은 어떻게 계산되나요?</summary>
+          <p>소득세법 제84조 제3호는 <strong>기타소득금액이 건별로 5만 원 이하</strong>이면 소득세를 과세하지 않는다고 정하고 있습니다. 기준은 지급액이 아니라 <strong>기타소득금액</strong>입니다. ① 원고료·일시 강연료처럼 필요경비 60%가 적용되는 기타소득(시행령 제87조 제1호의2)은 기타소득금액 = 지급액 × 40%이므로 <strong>지급액 125,000원 이하</strong>가 0원이고, 125,001원부터 8.8%가 과세됩니다(예: 125,000원 → 0원, 125,010원 → 11,000원, 500,000원 → 44,000원). ② 필요경비가 적용되지 않는 기타소득은 지급액 전액이 기타소득금액이므로 <strong>지급액 50,000원 이하</strong>만 0원이고 50,010원부터 22%가 과세됩니다.</p>
+        </details>
+        <details>
+          <summary>이 계산 결과로 신고해도 되나요?</summary>
+          <p>이 도구는 참고용 계산기이며 세무·법률 자문이 아닙니다. 실제 원천징수·신고 금액은 지급처의 처리 방식과 홈택스·국세청 안내를 기준으로 확인하세요. 국세상담센터 126.</p>
+        </details>
+      </section>
+
+      <section class="card guide-wide">
+        <h3 class="card-title">근거·출처 (2026-12-20 확인)</h3>
+        <ul class="source-list">
+          <li><strong>국회 의안정보시스템</strong> — 의안번호 2223414 「소득세법 일부개정법률안(대안)」(재정경제기획위원장, 2026-12-01 제안): 2026-12-02 제439회 국회(정기회) 제14차 본회의 원안가결, 2026-12-11 정부 이송, 심사진행단계 ‘정부이송(현재 진행중)’·공포 단계 미도래. 조회 2026-12-20. likms.assembly.go.kr</li>
+          <li><strong>법제처 국가법령정보센터</strong> — 소득세법 [시행 2026-07-01] [법률 제21221호, 2025-12-23 일부개정] 제129조 제1항 제3호: 원천징수대상 사업소득 100분의 3. 2026년 12월 공포된 소득세법 개정 없음. 조회 2026-12-20. law.go.kr</li>
+          <li><strong>대한민국 전자관보</strong> — ‘소득세법 일부개정법률’ 검색 결과 최신 법률은 법률 제21548호(2026-04-21, 관보 제21223호). 2026-12-20(일) 관보 미발행, 최신 관보 제21386호(2026-12-18). 조회 2026-12-20. gwanbo.go.kr</li>
+          <li><strong>의안 2223414 개정안 내용(국회 의결안)</strong> — 제129조 제1항 제3호: 원칙 100분의 2. 단서: 대통령령으로 정하는 의료보건 용역 100분의 3, 보험모집인·방문판매원(후원방문판매 포함)·음료품 계약배달 판매원 100분의 3, 외국인 직업운동가 100분의 20. 부칙 제1조: 2027-01-01 시행. 부칙 제16조(인적용역 소득 원천징수 세율에 관한 적용례): 시행 이후 원천징수의무자가 소득을 지급하는 경우부터 적용.</li>
+          <li>지방세법 제103조의13 — 원천징수 소득세의 10%를 개인지방소득세로 특별징수. 국고금 관리법 제47조 — 세액 10원 미만 절사. <strong>소득세법 제84조 제3호 — 기타소득의 과세최저한(그 밖의 기타소득금액이 건별로 5만원 이하이면 과세하지 않음)</strong>. 소득세법 시행령 제87조 제1호의2 — 원고료·일시적 강연료 등 기타소득의 필요경비 60%. 소득세법 제129조 제1항 제6호 라목 — 기타소득 원천징수세율 20%. 소득세법 제86조 — 소액부징수(원천징수세액 1,000원 미만, 같은 호 괄호와 시행령 제149조의3에 따라 계속·반복 인적용역 사업소득은 제외). 소득세법 제128조(원천징수 시기·기한), 제164조의3(간이지급명세서).</li>
+          <li>참고 보도: 2026-12-15 국무회의에서 세법개정안 공포안 의결(조세일보 등) — 공포 전 단계로, 공포 법률의 효력은 관보 게재 시 발생합니다.</li>
+        </ul>
+        <p class="fineprint">※ 2026-12-20 현재 이 개정안은 공포 전입니다. 공포 법률(법률 제호·공포일)과 시행령(의료보건용역 범위 등)이 확인되면 이 페이지와 계산 엔진을 갱신합니다. 확정되지 않은 세율은 자동 적용하지 않습니다.</p>
+        <p class="fineprint">업데이트: v1.2.1 — 2026-12-20 settlement_rev1 비교·병합(과세최저한 0원 구간 실수령 역산 바로 처리, 신고기한 2026·2027년 공휴일·대체공휴일·노동절 보정, 시뮬레이션 상태 CSV 일치, 모바일 터치 영역 44px 보강, 저장 데이터 전체 삭제 시 계산기 입력칸까지 비움). v1.2 — 2026-12-20 외부 검수 반영(기타소득 과세최저한 소득세법 제84조 제3호 원문 대조: 기타소득금액 50,000원 이하 = 필요경비 60% 적용 시 지급액 125,000원 이하로 수정, 필요경비 미적용 기타소득 22% 유형 추가). v1.1 — 2026-12-20 공식 자료 재검증 반영(현행 확정 3.3% 기본 적용, 2.2%는 미공포 개정안 예상 시뮬레이션으로 분리).</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<section class="upsell no-print" id="upsell" aria-label="함께 쓰면 좋은 도구">
+  <div class="upsell-inner">
+    <p class="upsell-kicker">한 줄 입력으로 끝내고, 거래처·미수금까지 관리하고 싶다면</p>
+    <div class="upsell-grid">
+      <a class="upsell-card" id="upsell-asset1" href="#" rel="noopener">
+        <span class="pill pill-soft" data-upsell-badge>출시 준비 중</span>
+        <strong data-upsell-title>엑셀 자동화 인보이스 템플릿</strong>
+        <span data-upsell-desc>거래처·품목 관리, 인보이스 번호 자동, 미수금 요약까지 한 파일에 (자산 1호)</span>
+      </a>
+      <a class="upsell-card" id="upsell-asset2" href="#" rel="noopener">
+        <span class="pill pill-soft" data-upsell-badge>출시 준비 중</span>
+        <strong data-upsell-title>매출·미수금·현금흐름 대시보드</strong>
+        <span data-upsell-desc>거래처별 미수금·연체 경고·월별 현금흐름을 자동 집계 (자산 2호)</span>
+      </a>
+      <a class="upsell-card" id="upsell-asset4" href="#" rel="noopener">
+        <span class="pill pill-soft" data-upsell-badge>출시 준비 중</span>
+        <strong data-upsell-title>2027 원천징수 2.2% 대응 프리랜서 정산 엑셀 키트</strong>
+        <span data-upsell-desc>지급 건별 원천징수·월별 신고일정·A4 청구서·종합소득세 참고까지 한 파일에 (자산 4호)</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer no-print">
+  <div class="footer-inner">
+    <p><strong>정산하는 날</strong> v1.2.1 · 2026-12-20 기준 · 무료 · 회원가입 없음 · 현행 확정 세율 3.3% 기본 적용(2027 개정안은 공포 전 시뮬레이션) · 기타소득 과세최저한(기타소득금액 50,000원 이하 · 필요경비 60% 적용 시 지급액 125,000원 이하)</p>
+    <p>입력한 금액·거래처·계좌 정보는 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>이 사이트의 계산 결과는 참고용이며 세무·법률 자문이 아닙니다. 실제 신고·납부는 국세청 홈택스와 세무 전문가의 안내를 확인하세요. (국세상담센터 126)</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

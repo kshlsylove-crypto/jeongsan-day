@@ -1,0 +1,17 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+# 정산하는 날 — Cloudflare Pages 정적 보안 헤더 (서버 코드 없이 CSP 적용)
+# HTML은 항상 최신 버전을 받도록 하고, 정적 자산은 짧게 캐시
+/
+  Cache-Control: no-cache
+
+/*.html
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=3600
