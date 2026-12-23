@@ -62,10 +62,14 @@ button, .btn, .tab-btn, .chip, .btn-mini { touch-action: manipulation; }
 }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark {
-  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-  background: linear-gradient(140deg, #3d7bff, #0ea5a0); font-weight: 800; font-size: 20px;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+  width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex: 0 0 auto;
+  background: #FAF9F5 url("normiv-n.png") center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 2px 10px rgba(0,0,0,.2);
+  text-decoration: none;
+  transition: box-shadow .15s, transform .15s;
 }
+.brand-mark:hover { box-shadow: 0 0 0 2px #B3996D, 0 2px 10px rgba(0,0,0,.2); transform: translateY(-1px); }
+.brand-mark-n { display: block; width: 100%; height: 100%; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-text strong { font-size: 18px; letter-spacing: -0.01em; }
 .brand-text span { font-size: 12.5px; color: rgba(255,255,255,.72); }
@@ -328,8 +332,13 @@ details p { margin-top: 8px; color: #40506b; font-size: 14px; }
 .upsell-card span:last-child { font-size: 12.5px; color: var(--muted); }
 .upsell-card .pill { align-self: flex-start; margin-bottom: 2px; }
 
-.footer { border-top: 1px solid var(--line); background: #fff; margin-top: 12px; }
+.footer { border-top: 2px solid #00645E; background: #FAF9F5; margin-top: 12px; }
 .footer-inner { max-width: 1180px; margin: 0 auto; padding: 18px 24px 26px; font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.footer-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--navy); }
+.footer-mark { display: inline-block; width: 20px; height: 20px; border-radius: 4px; border: 1px solid #E4DFD3; background: #FAF9F5 url("normiv-n.png") center / cover no-repeat; }
+.footer-by { margin-left: 6px; }
+.footer-brand-link { color: #00645E; font-weight: 600; text-decoration: none; border-bottom: 1px solid #B3996D; }
+.footer-brand-link:hover { color: #004A46; border-bottom-color: #00645E; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {

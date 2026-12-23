@@ -9,10 +9,13 @@
 
 서버·외부 CDN·추적·광고 스크립트 없이 브라우저에서만 동작하며, 입력값은 브라우저 `localStorage`에만 저장됩니다.
 
+운영: **노르미브 (Normiv)** · 공식 홈페이지 https://kshlsylove-crypto.github.io/normiv/
+
 ## 구성
 
 - `index.html` — 단일 페이지
 - `assets/styles.css`, `assets/calc.js`, `assets/app.js`, `assets/config.js`
+- `assets/normiv-n.png` — 노르미브 (Normiv) N 로고(헤더·푸터 브랜드 마크)
 - `_headers` — 참고용 보안 헤더 정의(GitHub Pages에서는 적용되지 않음)
 - `robots.txt`, `sitemap.xml` — 검색엔진 크롤링·사이트맵 안내
 - 방문 통계는 기본 꺼짐(`assets/config.js`의 `measurement`에 provider·siteCode를 넣으면 켜짐)

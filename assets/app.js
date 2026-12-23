@@ -615,6 +615,20 @@
     }
   }
 
+  // ---------- 노르미브 (Normiv) 브랜드 링크 ----------
+  // 헤더 N 로고·푸터 공식 홈페이지 링크의 주소는 config.js의 brandHome 한 곳에서 관리합니다.
+  function renderBrand() {
+    var home = CFG && CFG.brandHome;
+    if (!home) return;
+    ['brand-home', 'brand-footer'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.href = home;
+      el.target = '_blank';
+      el.setAttribute('rel', 'noopener noreferrer');
+    });
+  }
+
   // ---------- 업셀 카드 ----------
   function renderUpsell() {
     var up = (CFG && CFG.upsell) || {};
@@ -867,6 +881,7 @@
       } catch (e) { ledger = []; }
     }
 
+    renderBrand();
     renderUpsell();
     initMeasurement();
     bindEvents();

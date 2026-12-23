@@ -1,6 +1,9 @@
 /* 정산하는 날 — 사이트 설정 (배포 전 링크·문구를 여기서 바꿉니다) */
 window.SITE_CONFIG = {
   brand: '정산하는 날',
+  // 2026-12-23: 노르미브 (Normiv) 브랜드 통일 — 상단 로고·푸터에서 공식 홈페이지로 연결합니다.
+  brandFamily: '노르미브 (Normiv)',
+  brandHome: 'https://kshlsylove-crypto.github.io/normiv/',
   version: '1.2.3',
   updatedAt: '2026-12-23',
   // 2026-12-20 법적 상태: 소득세법 일부개정법률안(의안번호 2223414)은 국회 의결·정부 이송 후 공포 전.
