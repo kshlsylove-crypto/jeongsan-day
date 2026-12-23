@@ -9,7 +9,7 @@
 
 서버·외부 CDN·추적·광고 스크립트 없이 브라우저에서만 동작하며, 입력값은 브라우저 `localStorage`에만 저장됩니다.
 
-운영: **노르미브 (Normiv)** · 공식 홈페이지 https://kshlsylove-crypto.github.io/normiv/
+운영: **노르미브 (Normiv)** · 공식 홈페이지 https://normiv.pages.dev/
 
 ## 구성
 
