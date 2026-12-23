@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# NORMIV · 노르미브 — Official Web Hub
-Sitemap: https://kshlsylove-crypto.github.io/jeongsan-day/normiv/sitemap.xml
