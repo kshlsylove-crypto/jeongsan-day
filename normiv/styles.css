@@ -171,6 +171,29 @@ h1, h2, h3, h4 { margin: 0; }
 }
 .header-cta:hover { background: var(--teal); color: #fff; }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+.lang-switch a {
+  color: var(--slate);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .2s var(--ease);
+}
+.lang-switch a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.lang-switch .is-current { color: var(--teal); font-weight: 700; }
+
 /* --------------------------------------------------------------------------
    Buttons
    -------------------------------------------------------------------------- */
@@ -362,8 +385,8 @@ h1, h2, h3, h4 { margin: 0; }
 .hero h1 {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(40px, 5.2vw, 66px);
-  line-height: 1.08;
+  font-size: clamp(34px, 5.2vw, 62px);
+  line-height: 1.12;
   letter-spacing: -0.025em;
   color: var(--ink);
   margin-bottom: 26px;
@@ -465,8 +488,10 @@ h1, h2, h3, h4 { margin: 0; }
   text-decoration: none;
   border-bottom: 1px solid rgba(0, 100, 94, .35);
   padding-bottom: 2px;
+  align-self: flex-start;
 }
 .hero-card .hc-link:hover { border-bottom-color: var(--teal); }
+.hc-links { display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
 
 /* --------------------------------------------------------------------------
    Positioning strip
@@ -1239,6 +1264,12 @@ h1, h2, h3, h4 { margin: 0; }
   .cap-item { grid-template-columns: 34px minmax(0, 1fr); }
   .cap-tag { grid-column: 2; padding-left: 0; margin-top: 4px; white-space: normal; }
   .tool-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .header-right { gap: 10px; }
+  .lang-switch { font-size: 11px; gap: 5px; }
+  .header-cta { padding: 7px 10px; font-size: 11px; }
 }
 
 @media (max-width: 640px) {
